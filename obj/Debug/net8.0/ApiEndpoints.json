@@ -1,0 +1,12 @@
+[
+  {
+    "ContainingType": "PontoAzul.Controllers.PontoController",
+    "Method": "Get",
+    "RelativePath": "api/Ponto",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

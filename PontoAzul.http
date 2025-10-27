@@ -1,0 +1,6 @@
+@PontoAzul_HostAddress = http://localhost:5093
+
+GET {{PontoAzul_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
