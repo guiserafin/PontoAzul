@@ -11,7 +11,7 @@ public class User
     public byte[] PasswordSalt { get; set; }
     public Role Role { get; set; } = Role.User;
     public bool Active { get; set; } = true;
-    public Ponto[] Pontos { get; set; } = [];
+    public List<Ponto> Pontos { get; set; } = new();
     
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }

@@ -1,4 +1,5 @@
 ﻿using PontoAzul.Data.Enums;
+using PontoAzul.DTO;
 using PontoAzul.Models;
 using PontoAzul.Models.Interfaces;
 
@@ -6,6 +7,20 @@ namespace PontoAzul.Services;
 
 public class PontoService(IPontoRepository pontoRepository, IUserRepository userRepository) : IPontoService
 {
+    public async Task<Ponto> GetByIdAsync(int id)
+    {
+        var ponto = await pontoRepository.GetByIdAsync(id);
+
+        return ponto;
+    }
+
+    public async Task<List<Ponto>> GetByUserIdAsync(int userId)
+    {
+        var pontos = await pontoRepository.GetByUserIdAsync(userId);
+        
+        return pontos;
+    }
+
     public async Task<Ponto> RegisterPontoAsync(int userId, string? justification)
     {
 
@@ -15,7 +30,7 @@ public class PontoService(IPontoRepository pontoRepository, IUserRepository user
 
         var situation = PontoSituation.Approved;
     
-        if (justification != null)
+        if (!string.IsNullOrEmpty(justification))
         {
             situation = PontoSituation.Pending;
         }
@@ -33,9 +48,18 @@ public class PontoService(IPontoRepository pontoRepository, IUserRepository user
         return ponto;
     }
 
-    public Task UpdatePontoAsync(Ponto ponto)
+    public async Task<Ponto?> UpdateStatusAsync(UpdatePontoSituationDTO dto)
     {
-        throw new NotImplementedException();
+        var ponto = await pontoRepository.GetByIdAsync(dto.PontoId);
+
+        if (ponto == null)
+            throw new Exception("Ponto não encontrado.");
+
+        ponto.Situation = dto.NewSituation;
+        
+        await pontoRepository.UpdateAsync(ponto);
+
+        return ponto;
     }
     
 }
