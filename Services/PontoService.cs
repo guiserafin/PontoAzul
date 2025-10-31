@@ -48,6 +48,19 @@ public class PontoService(IPontoRepository pontoRepository, IUserRepository user
         return ponto;
     }
 
+    public async Task AdjustPontoAsync(int userId, DateTime timestamp, string justification)
+    {
+        var ponto = new Ponto
+        {
+            UserId = userId,
+            Hour = timestamp,
+            Justification = justification,
+            Situation = PontoSituation.Pending
+        };
+
+        await pontoRepository.AddAsync(ponto);
+    }
+
     public async Task<Ponto?> UpdateStatusAsync(UpdatePontoSituationDTO dto)
     {
         var ponto = await pontoRepository.GetByIdAsync(dto.PontoId);

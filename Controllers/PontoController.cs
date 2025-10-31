@@ -9,7 +9,7 @@ namespace PontoAzul.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin,User")]
+    [Authorize]
     public class PontoController(IPontoService pontoService) : ControllerBase
     {
         [HttpGet("{id:int}")]
@@ -56,6 +56,13 @@ namespace PontoAzul.Controllers
             };
 
             return Ok(response);
+        }
+
+        [HttpPost("adjust")]
+        public async Task<IActionResult> PostAdjustAsync([FromBody] AdjustPontoDTO dto)
+        {
+            await pontoService.AdjustPontoAsync(dto.UserId, dto.Timestamp, dto.Justification);
+            return Ok();
         }
 
         [HttpPatch("status")]
