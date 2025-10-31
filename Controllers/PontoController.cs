@@ -18,6 +18,31 @@ namespace PontoAzul.Controllers
             var ponto = await pontoService.GetByIdAsync(id);
             return Ok(ponto);
         }
+
+        [HttpGet("pending")]
+        public async Task<IActionResult> GetPendingAsync()
+        {
+            var pontos = await pontoService.GetPendingAsync();
+
+            var res = new List<PontoPedingResponseDTO>();
+
+            foreach (var ponto in pontos)
+            {
+                var obj = new PontoPedingResponseDTO
+                {
+                    Id = ponto.Id,
+                    UserId = ponto.UserId,
+                    Hour = ponto.Hour,
+                    Justification = ponto.Justification!,
+                    Situation = ponto.Situation.ToString(),
+                    UserEmail = ponto.User.Email,
+                    UserName = ponto.User.Name
+                };
+                res.Add(obj);
+            }
+            
+            return Ok(res);
+        }
         
         [HttpGet("/user/{userId:int}")]
         public async Task<ActionResult<List<PontoResponseDTO>>> GetByUserIdAsync(int userId)
@@ -67,9 +92,11 @@ namespace PontoAzul.Controllers
 
         [HttpPatch("status")]
         [Authorize(Roles = "Admin")]
-        public Task<ActionResult> UpdateSituation([FromBody] UpdatePontoSituationDTO dto)
+        public async Task<ActionResult> UpdateSituation([FromBody] UpdatePontoSituationDTO dto)
         {
-            throw new NotImplementedException();
+            await pontoService.UpdateStatusAsync(dto);
+            
+            return NoContent();
         }
     }
 }

@@ -14,6 +14,12 @@ public class PontoService(IPontoRepository pontoRepository, IUserRepository user
         return ponto;
     }
 
+    public async Task<List<Ponto>> GetPendingAsync()
+    {
+        var pontos = await pontoRepository.GetPendingAsync();
+        return pontos;
+    }
+
     public async Task<List<Ponto>> GetByUserIdAsync(int userId)
     {
         var pontos = await pontoRepository.GetByUserIdAsync(userId);

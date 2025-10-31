@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PontoAzul.Data;
+using PontoAzul.Data.Enums;
 using PontoAzul.Models;
 using PontoAzul.Models.Interfaces;
 
@@ -14,6 +15,15 @@ public class PontoRepository(ApplicationDbContext _context): IPontoRepository
             .FirstOrDefaultAsync();
         
         return ponto!;
+    }
+
+    public async Task<List<Ponto>> GetPendingAsync()
+    {
+        var pontos = await _context.Pontos
+            .Include(p => p.User)
+            .Where(p => p.Situation == PontoSituation.Pending)
+            .ToListAsync();
+        return pontos;
     }
 
     public async Task<List<Ponto>> GetByUserIdAsync(int userId)
