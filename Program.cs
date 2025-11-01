@@ -29,6 +29,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IPontoService, PontoService>();
 builder.Services.AddScoped<IPontoRepository, PontoRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 var jwtSection = builder.Configuration.GetSection("Jwt");

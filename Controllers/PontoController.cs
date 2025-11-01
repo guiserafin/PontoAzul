@@ -12,6 +12,42 @@ namespace PontoAzul.Controllers
     [Authorize]
     public class PontoController(IPontoService pontoService) : ControllerBase
     {
+
+        [HttpGet("pontos")]
+        public IActionResult GetPontos(
+            [FromQuery] DateTime initialDate,
+            [FromQuery] DateTime finalDate,
+            [FromQuery] int? userId = null)
+        {
+            if (initialDate == default || finalDate == default)
+                return BadRequest("As datas inicial e final são obrigatórias.");
+
+            if (finalDate < initialDate)
+                return BadRequest("A data final não pode ser anterior à data inicial.");
+
+            var pontos = pontoService.GetPontoByPeriod(initialDate, finalDate, userId);
+
+            var res = new List<PontoPedingResponseDTO>();
+
+            foreach (var ponto in pontos)
+            {
+                var obj = new PontoPedingResponseDTO
+                {
+                    Id = ponto.Id,
+                    UserId = ponto.UserId,
+                    Hour = ponto.Hour,
+                    Justification = ponto.Justification!,
+                    Situation = ponto.Situation.ToString(),
+                    UserEmail = ponto.User.Email,
+                    UserName = ponto.User.Name
+                };
+                res.Add(obj);
+            }
+            
+            return Ok(res);
+        }
+
+        
         [HttpGet("{id:int}")]
         public async Task<ActionResult<Ponto>> GetByIdAsync(int id)
         {

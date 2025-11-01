@@ -4,6 +4,7 @@ namespace PontoAzul.Models.Interfaces;
 
 public interface IPontoService
 {
+    public List<Ponto> GetPontoByPeriod(DateTime startDate, DateTime endDate, int? userId);
     public Task<Ponto> GetByIdAsync(int id);
     
     public Task<List<Ponto>> GetPendingAsync();

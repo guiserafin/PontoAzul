@@ -8,6 +8,24 @@ namespace PontoAzul.Repositories;
 
 public class PontoRepository(ApplicationDbContext _context): IPontoRepository
 {
+    public IEnumerable<Ponto> GetPontoByPeriod(DateTime startDate, DateTime endDate, int? userId)
+    {
+        
+        var start = startDate.Date; // Ex: 2025-10-01 00:00:00
+        var end = endDate.Date.AddDays(1).AddTicks(-1);
+        
+        var query = _context.Pontos
+            .Include(p => p.User)
+            .Where(p => p.Hour >= start && p.Hour <= end);
+
+        if (userId.HasValue)
+            query = query.Where(p => p.UserId == userId.Value);
+        
+        query = query.OrderBy(p => p.Hour);
+
+        return query.ToList();
+    }
+
     public async Task<Ponto> GetByIdAsync(int id)
     {
         var ponto = await _context.Pontos

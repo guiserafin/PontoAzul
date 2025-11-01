@@ -7,6 +7,13 @@ namespace PontoAzul.Services;
 
 public class PontoService(IPontoRepository pontoRepository, IUserRepository userRepository) : IPontoService
 {
+    public List<Ponto> GetPontoByPeriod(DateTime startDate, DateTime endDate, int? userId)
+    {
+        var pontos = pontoRepository.GetPontoByPeriod(startDate, endDate, userId);
+        
+        return pontos.ToList();
+    }
+
     public async Task<Ponto> GetByIdAsync(int id)
     {
         var ponto = await pontoRepository.GetByIdAsync(id);

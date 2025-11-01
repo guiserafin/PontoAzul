@@ -15,4 +15,10 @@ public class UserRepository(ApplicationDbContext _context) : IUserRepository
 
         return user;
     }
+
+    public List<User> GetAllUsers()
+    {
+        var users = _context.Users.ToList();
+        return users;
+    }
 }

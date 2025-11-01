@@ -1,6 +1,36 @@
-﻿namespace PontoAzul.Controllers;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using PontoAzul.DTO;
+using PontoAzul.Models;
+using PontoAzul.Models.Interfaces;
 
-public class UserController
+namespace PontoAzul.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+[Authorize]
+public class UserController(IUserService userService) : ControllerBase
 {
-    
+    [HttpGet]
+    public ActionResult<List<UserResponseDTO>> GetAllAsync()
+    {
+        var users = userService.GetAll();
+
+        var res = new List<UserResponseDTO>();
+
+        foreach (var user in users)
+        {
+            var obj = new UserResponseDTO
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                Role = user.Role.ToString(),
+                Active = user.Active,
+            };
+            res.Add(obj);
+        }
+        
+        return Ok(res);
+    }
 }
