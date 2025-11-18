@@ -21,4 +21,10 @@ public class UserRepository(ApplicationDbContext _context) : IUserRepository
         var users = _context.Users.ToList();
         return users;
     }
+
+    public async Task UpdateAsync(User user)
+    {
+        _context.Users.Update(user);
+        await _context.SaveChangesAsync();
+    }
 }

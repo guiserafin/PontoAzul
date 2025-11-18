@@ -12,6 +12,7 @@ namespace PontoAzul.Controllers;
 public class UserController(IUserService userService) : ControllerBase
 {
     [HttpGet]
+    [Authorize(Roles = "Admin")]
     public ActionResult<List<UserResponseDTO>> GetAllAsync()
     {
         var users = userService.GetAll();
@@ -32,5 +33,13 @@ public class UserController(IUserService userService) : ControllerBase
         }
         
         return Ok(res);
+    }
+
+    [HttpPatch]
+    [Authorize(Roles = "Admin")]
+    public async Task<ActionResult> UpdateUserAsync([FromBody] UserStatusDTO user)
+    {
+        await userService.ToggleActive(user.Id);
+        return Ok();
     }
 }

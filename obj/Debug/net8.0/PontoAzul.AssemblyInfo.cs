@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PontoAzul")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd058bd35a39424500db8e5447612e9aad1a5f39")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff90cc6ff8cc803fafb49cf65d0434487e6c0f25")]
 [assembly: System.Reflection.AssemblyProductAttribute("PontoAzul")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PontoAzul")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
