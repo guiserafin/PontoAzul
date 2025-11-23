@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using PontoAzul.Data;
+using PontoAzul.Data.Enums;
 using PontoAzul.Models;
 
 namespace PontoAzul.Services;
@@ -19,7 +20,7 @@ public class AuthService : IAuthService
         _config = config;
     }
     
-    public async Task<User> RegisterAsync(string name, string email, string password)
+    public async Task<User> RegisterAsync(string name, string email, string password, bool isAdmin)
     {
         CreatePasswordHash(password, out byte[] passwordHash, out byte[] passwordSalt);
         var user = new User
@@ -28,6 +29,7 @@ public class AuthService : IAuthService
             Email = email,
             PasswordHash = passwordHash,
             PasswordSalt = passwordSalt,
+            Role = isAdmin ? Role.Admin  : Role.User
         };
         
         _db.Users.Add(user);
@@ -41,6 +43,11 @@ public class AuthService : IAuthService
         if (user == null || !VerifyPasswordHash(password, user.PasswordHash, user.PasswordSalt))
         {
             return null;
+        }
+
+        if (!user.Active)
+        {
+            throw new UnauthorizedAccessException("Usuário inativo. Contacte um adminstrador do sistema.");
         }
         
         var jwtSection = _config.GetSection("Jwt");

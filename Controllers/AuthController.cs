@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PontoAzul.DTO;
 using PontoAzul.Services;
 
@@ -14,10 +15,11 @@ public class AuthController : ControllerBase
         _auth = authService;
     }
 
-    [HttpPost("register")] // Por enquanto qualquer um poderá cadastrar, mas depois apenas admins poderão criar usuários
-    public async Task<IActionResult> Register(RegisterDTO dto)
+    [HttpPost("register")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Register(RegisterUserDTO dto)
     {
-        await _auth.RegisterAsync(dto.Name, dto.Email, dto.Password);
+        await _auth.RegisterAsync(dto.Name, dto.Email, dto.CPF, dto.IsAdmin);
         return Ok();
     }
 
