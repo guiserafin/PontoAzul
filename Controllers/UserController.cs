@@ -31,7 +31,29 @@ public class UserController(IUserService userService) : ControllerBase
             };
             res.Add(obj);
         }
-        
+
+        return Ok(res);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<UserResponseDTO>> GetByIdAsync(int id)
+    {
+        var user = await userService.GetById(id);
+
+        if (user is null)
+        {
+            return NotFound();
+        }
+
+        var res = new UserResponseDTO
+        {
+            Id = user.Id,
+            Name = user.Name,
+            Email = user.Email,
+            Role = user.Role.ToString(),
+            Active = user.Active
+        };
+
         return Ok(res);
     }
 
@@ -40,6 +62,13 @@ public class UserController(IUserService userService) : ControllerBase
     public async Task<ActionResult> UpdateUserAsync([FromBody] UserStatusDTO user)
     {
         await userService.ToggleActive(user.Id);
+        return Ok();
+    }
+
+    [HttpPatch("update-password")]
+    public async Task<ActionResult> UpdatePasswordAsync([FromBody] UserPasswordDTO user)
+    {
+        await userService.UpdatePassword(user.UserId, user.NewPassword);
         return Ok();
     }
 }
