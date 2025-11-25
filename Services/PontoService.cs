@@ -47,11 +47,14 @@ public class PontoService(IPontoRepository pontoRepository, IUserRepository user
         {
             situation = PontoSituation.Pending;
         }
-        
+
+        var brasiliaTime = TimeZoneInfo.ConvertTime(DateTime.Now,
+         TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time"));
+
         var ponto = new Ponto
         {
             UserId = userId,
-            Hour = DateTime.Now,
+            Hour = brasiliaTime,
             Justification = justification,
             Situation = situation
         };

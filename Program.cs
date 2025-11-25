@@ -12,20 +12,19 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDbContext<ApplicationDbContext>(options => 
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend",
         policy =>
         {
-            policy.WithOrigins("http://localhost:4200") // ou o domínio do seu frontend
+            policy.WithOrigins("http://localhost:4200", "https://pontoazulsec.com.br") // ou o domínio do seu frontend
                 .AllowAnyHeader()
                 .AllowAnyMethod();
         });
 });
 
-// builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IPontoService, PontoService>();
 builder.Services.AddScoped<IPontoRepository, PontoRepository>();
