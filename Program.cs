@@ -21,7 +21,8 @@ builder.Services.AddCors(options =>
         {
             policy.WithOrigins("http://localhost:4200", "https://pontoazulsec.com.br", "https://pontoazul-front.pages.dev") // ou o domínio do seu frontend
                 .AllowAnyHeader()
-                .AllowAnyMethod();
+                .AllowAnyMethod()
+                .AllowCredentials();
         });
 });
 
