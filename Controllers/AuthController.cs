@@ -16,7 +16,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
-    //[Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Register(RegisterUserDTO dto)
     {
         await _auth.RegisterAsync(dto.Name, dto.Email, dto.CPF, dto.IsAdmin);
