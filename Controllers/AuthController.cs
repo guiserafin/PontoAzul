@@ -36,4 +36,34 @@ public class AuthController : ControllerBase
         return Ok(new { Token = token });
     }
 
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordDTO dto)
+    {
+        var devToken = await _auth.RequestPasswordResetAsync(dto.Email);
+
+        const string message =
+            "Se o e-mail informado estiver cadastrado, enviaremos as instruções para redefinir a senha.";
+
+        // devToken só vem preenchido em ambiente de desenvolvimento.
+        if (devToken != null)
+        {
+            return Ok(new { message, resetToken = devToken });
+        }
+
+        return Ok(new { message });
+    }
+
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPassword(ResetPasswordDTO dto)
+    {
+        var success = await _auth.ResetPasswordAsync(dto.Token, dto.NewPassword);
+
+        if (!success)
+        {
+            return BadRequest(new { message = "Token inválido ou expirado." });
+        }
+
+        return Ok(new { message = "Senha redefinida com sucesso." });
+    }
+
 }

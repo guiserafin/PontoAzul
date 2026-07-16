@@ -27,6 +27,7 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddHttpClient<IEmailSender, ResendEmailSender>();
 builder.Services.AddScoped<IPontoService, PontoService>();
 builder.Services.AddScoped<IPontoRepository, PontoRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
